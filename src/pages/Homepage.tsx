@@ -1,6 +1,6 @@
-import ContactForm from '../../components/ContactForm';
-import ContactTable from '../../components/ContactTable';
-import type { Contact } from '../../types/Contact';
+import ContactForm from '../components/organisms/ContactForm';
+import ContactTable from '../components/organisms/ContactTable';
+import type { Contact } from '../types/Contact';
 
 type HomepageProps = {
   contacts: Contact[];
@@ -9,7 +9,7 @@ type HomepageProps = {
 
 type ContactFormData = Omit<Contact, 'id'>;
 
-const Homepage = ({ contacts, setContacts }: HomepageProps) => {
+function Homepage({ contacts, setContacts }: HomepageProps) {
   const handleCreate = (data: ContactFormData) => {
     const contact: Contact = {
       id:
@@ -19,11 +19,11 @@ const Homepage = ({ contacts, setContacts }: HomepageProps) => {
       ...data,
     };
 
-    setContacts((prev) => [...prev, contact]);
+    setContacts(prev => [...prev, contact]);
   };
 
   const handleDelete = (id: string) => {
-    setContacts((prev) => prev.filter((c) => c.id !== id));
+    setContacts(prev => prev.filter(c => c.id !== id));
   };
 
   return (
@@ -37,6 +37,6 @@ const Homepage = ({ contacts, setContacts }: HomepageProps) => {
       <ContactTable contacts={contacts} onDelete={handleDelete} />
     </>
   );
-};
+}
 
 export default Homepage;
